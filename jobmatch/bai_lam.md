@@ -20,9 +20,9 @@ Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot):
 
 | Lỗi | Nguyên nhân (tệp, dòng) | Cách sửa | Test chứng minh |
 |---|---|---|---|
-| B1 |  |  |  |
-| B2 |  |  |  |
-| B3 |  |  |  |
+| B1 | `JobRepository.java` dòng 14: câu `@Query` dùng `j.skills = :skill` (so khớp chính xác toàn chuỗi) nên lọc theo từng kỹ năng như `java` hay `sql` không khớp. | Sửa thành `lower(j.skills) like lower(concat('%', :skill, '%'))` để tìm theo chuỗi con không phân biệt hoa thường. | `BugFixTest.b1_locSkillKhongPhanBietHoaThuongTheoChuoiCon` (`.\gradlew.bat test` pass) |
+| B2 | `JobRepository.java` dòng 13–15: `search(...)` không lọc trạng thái nên trả cả tin `CLOSED`. | Thêm điều kiện `j.status = 'OPEN'` vào câu `@Query` của `search(...)`. | `BugFixTest.b2_danhSachChiHienTinOpen` (`.\gradlew.bat test` pass) |
+| B3 | `ApplicationService.java` dòng 24–30: `apply(...)` không kiểm tra trạng thái của `Job` trước khi lưu hồ sơ. | Kiểm tra `!"OPEN".equals(job.getStatus())` và ném `BusinessException(HttpStatus.CONFLICT, "JOB_CLOSED", ...)`. | `BugFixTest.b3_nopHoSoVaoTinDaDongTra409JobClosed` (`.\gradlew.bat test` pass) |
 
 ## 3. Tính năng AI POST /api/ai/match (Mục 4.3)
 
