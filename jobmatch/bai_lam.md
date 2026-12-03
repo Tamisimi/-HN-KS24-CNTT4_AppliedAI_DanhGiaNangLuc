@@ -1,8 +1,8 @@
 # Bài làm Applied AI
 
-Họ tên:
-Mã sinh viên:
-Lớp:
+Họ tên:Phạm Quốc Lộc
+Mã sinh viên: PTIT-HN-097
+Lớp:HN-KS24-CNTT4
 Repository:
 Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot):
 
